@@ -1,0 +1,9 @@
+/* glass-theme.css – Minimal layout helpers only.
+   All main styling is in src/index.css.
+   This file exists so existing imports don't break. */
+
+/* Layout helpers used by Layout.tsx */
+.flex { display: flex; }
+.flex-1 { flex: 1; }
+.flex-col { flex-direction: column; }
+.min-h-screen { min-height: 100vh; }
