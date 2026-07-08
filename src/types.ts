@@ -1,0 +1,32 @@
+export type TaskPriority = 'high' | 'medium' | 'low'
+export type TaskStatus = 'todo' | 'done'
+
+export interface Task {
+  id: string
+  title: string
+  description: string
+  deadline: string
+  priority: TaskPriority
+  status: TaskStatus
+  subjectId?: string
+}
+
+export interface Subject {
+  id: string
+  name: string
+}
+
+export interface ChatMessage {
+  id: string
+  role: 'user' | 'assistant'
+  content: string
+  createdAt: string
+}
+
+export interface AppState {
+  userName: string
+  subjects: Subject[]
+  tasks: Task[]
+  studyHoursThisWeek: number
+  aiQueriesUsed: number
+}
