@@ -17,6 +17,14 @@ export function Layout() {
   
   const [useIridescence, setUseIridescence] = useState(false);
 
+  useEffect(() => {
+    if (useIridescence) {
+      document.body.classList.add('hide-shapes');
+    } else {
+      document.body.classList.remove('hide-shapes');
+    }
+  }, [useIridescence]);
+
   const openSettings = () => {
     setDraftName(userName);
     setSettingsOpen(true);

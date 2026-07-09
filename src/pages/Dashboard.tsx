@@ -17,7 +17,6 @@ import {
   IconCircle,
   IconPause,
   IconPlay,
-  IconSparkles,
 } from '../components/Icons'
 import { BentoCardWrapper, GlobalSpotlight } from '../components/MagicBento'
 
@@ -46,7 +45,6 @@ export function Dashboard() {
     tasks,
     subjects,
     studyHoursThisWeek,
-    aiQueriesUsed,
     toggleTaskDone,
     addTask,
   } = useApp()
@@ -96,13 +94,7 @@ export function Dashboard() {
     setQuickTask('')
   }
 
-  // ── AI draft ──────────────────────────────────────────────────────────────────
-  const [aiDraft, setAiDraft] = useState('')
-  const sendQuickAi = () => {
-    const q = aiDraft.trim()
-    navigate('/ai', q ? { state: { prefilled: q } } : undefined)
-    setAiDraft('')
-  }
+  // ── AI draft removed ──
 
   // ── Derived data ──────────────────────────────────────────────────────────────
   const today = startOfDay(new Date())
@@ -162,9 +154,6 @@ export function Dashboard() {
             <div className="cb-hero-actions">
               <button type="button" className="cb-bento-btn cb-hero-btn" onClick={() => navigate('/tasks')}>
                 View Tasks →
-              </button>
-              <button type="button" className="cb-bento-btn cb-hero-btn--ghost" onClick={() => navigate('/ai')}>
-                <IconSparkles /> Ask AI
               </button>
             </div>
           </div>
@@ -345,20 +334,7 @@ export function Dashboard() {
           </ul>
         </BentoCardWrapper>
 
-        {/* ── ROW 4 COL 3: AI assistant ── */}
-        <BentoCardWrapper className="cb-card cb-bento-card cb-bento--ai magic-bento-card--border-glow" enableTilt={false} clickEffect>
-          <div className="cb-ai-header">
-            <IconSparkles />
-            <span className="cb-bento-label">AI Assistant</span>
-            <span className="cb-ai-queries">{aiQueriesUsed} queries</span>
-          </div>
-          <textarea className="cb-ai-textarea" rows={3}
-            placeholder="Summarize notes, plan your week, explain a concept…"
-            value={aiDraft} onChange={e => setAiDraft(e.target.value)} />
-          <button type="button" className="cb-bento-btn cb-bento-btn--ai" onClick={sendQuickAi}>
-            <IconSparkles /> Ask AI
-          </button>
-        </BentoCardWrapper>
+
 
       </div>
     </div>

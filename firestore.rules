@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      match /tasks/{taskId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+      match /subjects/{subjectId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+      match /chatMessages/{messageId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    match /blocks/{blockId} {
+      // Any authenticated user can read or create a block
+      allow read, create: if request.auth != null;
+      // Allow updates to block documents (e.g. memberCount)
+      allow update: if request.auth != null;
+
+      match /members/{memberId} {
+        // Any authenticated user can read or write block members
+        allow read, write: if request.auth != null;
+      }
+
+      match /subjects/{subjectId} {
+        // Any authenticated user can read or write block subjects
+        allow read, write: if request.auth != null;
+      }
+
+      match /curriculum/{entryId} {
+        // Any authenticated user can read or write curriculum
+        allow read, write: if request.auth != null;
+      }
+    }
+  }
+}

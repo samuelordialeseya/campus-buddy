@@ -1,138 +1,136 @@
-# UI Description – Campus Buddy
+# UI Description – Campus Buddy (BlockHub)
 
-## Overview
-The Campus Buddy application features a **modern, premium visual style** built around **glassmorphism** and **liquid‑glass** effects.  A **subtle, animated background** moves slowly across the viewport, giving the interface a sense of depth and liveliness while keeping the content readable.
+> **Living document.** Keep this file updated whenever the design changes. This is the design reference for AI assistants — follow it strictly when building new pages or components.
 
 ---
 
-## Visual Design Principles
+## Design Philosophy
 
-### 1. Glassmorphism & Liquid Glass
-- **Frosted‑glass panels**: semi‑transparent containers with a backdrop‑blur (`blur(12px)`) and a faint white tint (`rgba(255,255,255,0.15)`).
-- **Liquid‑glass accent**: gradient overlays that ripple gently, creating a soft, flowing sheen.
-- **Border & shadow**: thin `1px` border in `rgba(255,255,255,0.2)` plus a subtle drop‑shadow (`0 4px 12px rgba(0,0,0,0.15)`).
+**Apple-inspired Glassmorphism & Liquid Glass.**
 
-### 2. Moving Background
-- A **full‑screen canvas** (or CSS‑based gradient animation) moves diagonally at ~0.02 px/ms, looping seamlessly.
-- The animation is **performance‑friendly**: it uses `will‑change: transform` and runs on the compositor thread.
-- The background’s color palette shifts slowly between complementary hues (e.g., teal → indigo) to keep the experience fresh without distracting the user.
+The UI takes strong cues from Apple's macOS and visionOS aesthetic: frosted glass panels floating over a soft, animated background. Everything feels **airy, modern, and premium**. There is no heavy dark mode, no neon-glowing UI elements, no traditional flat colors. The core feeling is "depth without weight."
+
+---
+
+## Background
+
+- A **full-viewport animated gradient** sits behind the entire shell. Colors shift slowly between soft pastels and warm hues (cream, lavender, sky blue, soft pink) — think iridescence, not flashy neon.
+- The user can optionally toggle a **real-time Iridescence canvas** that replaces the static gradient with a fluid, shader-driven liquid light background.
+- No dark background. The app lives in the **light spectrum**.
+
+---
+
+## App Shell (`.cb-shell`)
+
+- The entire app is wrapped in a single large **frosted glass card** that floats over the background.
+- `background: rgba(255, 255, 255, 0.35–0.45)` — translucent white, not opaque.
+- `backdrop-filter: blur(...)` — softly blurs the animated background through the shell.
+- `border-radius: 32px` — large rounded corners, Apple-style.
+- `border: 1px solid rgba(255, 255, 255, 0.4)` — a thin, bright glass edge.
+- Subtle inset box shadows on the inner edges to reinforce the "thick glass" illusion.
+
+---
+
+## Sidebar (`.cb-sidebar`)
+
+- **220px wide**, left-side, persistent.
+- Background: `rgba(255, 255, 255, 0.75)` with `backdrop-filter: blur(24px)` — a frosted glass panel within the shell.
+- Border: `1px solid rgba(255, 255, 255, 0.6)`.
+- `border-radius: 20px`, with a `16px` margin from the shell edge.
+- **No dark background.** The sidebar is light/white glass.
+
+### Sidebar internals
+- **Header:** App icon (indigo/violet) + Block code (`CS-2103`) + member count in small muted text.
+- **Nav items:** Text in `rgba(80, 50, 50, 0.65)` (muted). Active item has an indigo-soft pill background (`rgba(99, 102, 241, 0.2)`) and indigo text (`#6366f1`). Hover: `rgba(0, 0, 0, 0.04)` fill.
+- **Footer:** User avatar (DiceBear), display name, role label (in indigo, uppercase, small).
+
+---
+
+## Cards (`.cb-card`)
+
+- Background: `rgba(255, 255, 255, 0.85)` — milky white glass.
+- Border: `1px solid rgba(255, 255, 255, 0.8)`.
+- `border-radius: 20px`.
+- Soft shadow: no dark heavy drop shadows. Use `0 4px 16px rgba(0,0,0,0.06)`.
+- **No hover lift.** Cards do not translate on hover. They may subtly brighten (box-shadow gets slightly larger) but there is no `transform: translateY(...)`.
+- Content typography is dark on white — very legible.
+
+---
+
+## Buttons
+
+### Primary (`.cb-btn--primary`)
+- Gradient: `linear-gradient(135deg, #a855f7, #3b82f6)` — purple to blue.
+- White text, slight purple glow in box-shadow.
+- On hover: `filter: brightness(1.1)`.
+- On press: `transform: scale(0.98)`.
+
+### Secondary (`.cb-btn--secondary`)
+- Background: `rgba(255, 255, 255, 0.6)` — frosted glass look.
+- Border: `1px solid rgba(0, 0, 0, 0.08)`.
+- Dark text (`var(--cb-text)`).
+- No colored tint.
+
+### Destructive / Danger (`.cb-btn--danger`)
+- Background: `rgba(255, 255, 255, 0.6)` — still glass, not a hard red.
+- Text: muted dark red `rgba(185, 28, 28, 0.8)`.
+- Border: `1px solid rgba(185, 28, 28, 0.15)` — barely-there red tint on the border.
+- On hover: a very light red wash `rgba(220, 38, 38, 0.08)`.
+- **Never use a solid red button.** The red is only used as a subtle tint on glass.
 
 ---
 
 ## Color Palette
-| Role | Hex / HSL | Usage |
-|------|-----------|-------|
-| **Primary** | `hsl(190, 60%, 55%)` (teal) | Call‑to‑action buttons, active navigation items |
-| **Accent** | `hsl(260, 55%, 60%)` (indigo) | Hover highlights, secondary icons |
-| **Background** | `hsl(210, 10%, 95%)` (light gray) with animated gradient overlay | Page background behind glass panels |
-| **Glass Tint** | `rgba(255,255,255,0.15)` | Panel background |
-| **Text** | `hsl(210, 15%, 20%)` (dark gray) | Primary copy |
-| **Muted Text** | `hsl(210, 10%, 45%)` | Secondary copy |
+
+| Token | Value | Usage |
+|---|---|---|
+| **Primary accent** | `#6366f1` (Indigo) | Active nav, primary icons, role labels |
+| **Gradient accent** | `#a855f7 → #3b82f6` | Primary buttons only |
+| **Text** | `rgba(30, 25, 25, 0.88)` | Body copy |
+| **Muted text** | `rgba(80, 50, 50, 0.65)` | Labels, descriptions, placeholders |
+| **Heading** | `#1e1b4b` | Page titles, card headings |
+| **Glass bg** | `rgba(255, 255, 255, 0.7–0.85)` | Cards, panels |
+| **Glass border** | `rgba(255, 255, 255, 0.6)` | Card and panel borders |
+| **Lecture accent** | `#6366f1` (Indigo) | Left border on lecture subject cards |
+| **Lab accent** | `#10b981` (Emerald) | Left border on lab subject cards |
+| **Danger (text)** | `rgba(185, 28, 28, 0.8)` | Delete actions |
 
 ---
 
 ## Typography
-- **Font family**: *Inter* (Google Fonts) – weight 400‑600, fallback `system-ui`.
-- **Headings**: `font-size` scales from 2.5rem (h1) to 1.25rem (h4) with line‑height `1.2`.
-- **Body**: `font-size: 1rem`, `line-height: 1.6`.
-- **Buttons**: Upper‑case, `letter-spacing: 0.05em` for a crisp, modern feel.
+
+- **Font:** `Geist` (loaded from Google Fonts), fallback `sans-serif`.
+- **Headings:** `font-weight: 700–800`, color `#1e1b4b`.
+- **Body:** `font-weight: 400`, `font-size: 1rem`.
+- **Labels / badges:** `font-size: 0.65–0.75rem`, `font-weight: 600–700`, `letter-spacing: 0.05em`, `text-transform: uppercase`.
+- **Page title:** `font-size: 1.35rem`, `font-weight: 700`.
 
 ---
 
-## Core Components
-### 1. Header / Navbar
-- Transparent glass bar with blurred background.
-- Logo on the left, navigation links centered, user avatar on the right.
-- Links have an **underline‑slide** animation on hover.
+## Layout Conventions
 
-### 2. Hero Section
-- Full‑width glass container with a **large headline**, sub‑headline, and a primary CTA button.
-- Background shows a **slowly swirling liquid‑glass gradient**.
-
-### 3. Cards / Tiles
-- Each card uses the glass panel style with a subtle inner‑shadow.
-- Hover state: increase blur (`blur(16px)`) and lift via `transform: translateY(-4px)`.
-- Content includes an icon, title, brief description, and a tertiary action link.
-
-### 4. Buttons
-- Primary: solid teal background with glass‑border, slight scaling on press.
-- Secondary: transparent glass with teal border, background accent on hover.
-- All buttons have a **micro‑pulse** effect using `animation: pulse 2s infinite` for visual interest.
-
-### 5. Forms
-- Input fields sit inside thin glass containers, with placeholder text in muted gray.
-- Focus state adds a teal glow (`box-shadow: 0 0 8px hsl(190, 60%, 55%)`).
+- **Page shell** (`.cb-page`): `display: flex; flex-direction: column;` with a standard top bar and a content area below.
+- **Topbar** (`.cb-topbar`): `display: flex; justify-content: space-between;` with title + badge on the left, action buttons on the right.
+- **Content area** (`.cb-page-content`): `flex: 1; overflow-y: auto; padding: ...`.
+- **Grids:** Use `repeat(auto-fill, minmax(Xpx, 1fr))` — always responsive.
 
 ---
 
-## Interaction Flow
-1. **Page Load** – The moving background starts animating; the first visible panel fades in (`opacity: 0 → 1` over 600 ms).
-2. **Navigation** – Clicking a nav link triggers a smooth scroll (`scroll-behavior: smooth`).
-3. **Hover** – Glass panels subtly increase blur and lift, providing tactile feedback.
-4. **Button Press** – Slight scale‑down (`transform: scale(0.97)`) with a quick rebound, reinforcing the action.
-5. **Form Submission** – Shows a glass toast notification with a liquid‑glass ripple effect.
+## Role Badges
+
+| Role | Color |
+|---|---|
+| Block Rep | Purple: `color: rgba(167, 139, 250, 1)` on `rgba(139, 92, 246, 0.15)` background |
+| Officer | Blue: `color: rgba(96, 165, 250, 1)` on `rgba(59, 130, 246, 0.15)` background |
+| Member | Neutral: `rgba(255, 255, 255, 0.7)` text on `rgba(255, 255, 255, 0.08)` background |
 
 ---
 
-## Responsiveness
-- **Desktop (≥1024 px)** – Multi‑column layout with wide glass cards.
-- **Tablet (768–1023 px)** – Cards collapse to a two‑column grid; navigation collapses into a hamburger menu (glass overlay drawer).
-- **Mobile (<768 px)** – Single‑column layout; UI elements expand to full width; background animation remains but reduces complexity to preserve performance.
+## Interaction Principles
 
----
-
-## Accessibility Considerations
-- Sufficient contrast between glass text (`hsl(210,15%,20%)`) and its blurred background.
-- Motion‑sensitive users can disable the moving background via a **“Reduce Motion”** toggle that switches the background to a static gradient.
-- All interactive elements are keyboard‑navigable with clear focus outlines (`outline: 2px solid hsl(190,60%,55%)`).
-
----
-
-## Summary
-The UI of **Campus Buddy** blends cutting‑edge glassmorphism with a gently animated, liquid‑glass background to create a sleek, immersive experience.  By combining modern typography, a harmonious color palette, and subtle micro‑interactions, the design feels both premium and highly usable across devices.
-
-## BlockHub UI Overview
-**BlockHub** adopts the same glass‑morphism aesthetic while focusing on a **block‑first** experience for Filipino college students. The layout emphasizes a persistent dark‑navy sidebar that highlights the block name, member count, and core navigation items.
-
-### Navigation & Layout
-- **Sidebar (210 px)**: Persistent left navigation with items – Dashboard, Homework, Tasks (My & Class), Announcements, AI Assistant, Settings.
-- **Topbar**: Shows page title and block badge.
-- **Dashboard**: Two‑column layout – upcoming homework, latest announcements, and quick‑add personal task widget.
-- **Homework**: Full‑width list of cards; each card shows subject tag, urgency chip, title, description, poster, and deadline.
-- **Tasks**: Tabbed view for personal and shared class tasks; checkboxes toggle completion.
-- **Announcements**: Read‑only feed; rep can post items.
-- **AI Assistant**: Simple chat UI with quota bar (5 messages/day).
-
-### Color Palette
-| Role | Color | Usage |
-|---|---|---|
-| Sidebar background | `#0F1F3D` | Left nav only |
-| Primary action | `#1E3A5F` | Buttons, active states |
-| Accent blue | `#3B82F6` | Highlights, quota bars |
-| Due today | `#EF4444` | Urgent deadline indicators |
-| Due soon | `#F59E0B` | Upcoming deadlines |
-| Done / safe | `#10B981` | Completed states |
-| Page background | `var(--color-background-tertiary)` | Overall page |
-| Card surface | `var(--color-background-primary)` | White‑like cards |
-
-### Typography
-- **Block name (sidebar)**: 15 px, weight 500.
-- **Page titles (topbar)**: 14 px, weight 500.
-- **Section labels**: 11 px, uppercase, tracking.
-- **Card body**: 12‑13 px, weight 400.
-- **Stat numbers**: 22 px, weight 500.
-- **Timestamps**: 11 px, muted.
-
-### Component Highlights
-- **Urgency chips**: Red for today, amber for tomorrow, green for this week.
-- **Sidebar badges**: Homework count badge, unread announcement dot.
-- **Focus outlines**: `outline: 2px solid hsl(190,60%,55%)` for keyboard navigation.
-- **Reduce Motion toggle**: Allows users to switch to static gradient background.
-- **AI quota bar**: Shows `X of 5 messages used today`.
-
----
-
-## Implementation Notes
-- All interactive elements remain fully accessible via keyboard.
-- Glass‑morphism applied to cards and overlay panels using `backdrop-filter: blur(12px)` and semi‑transparent backgrounds.
-- The moving liquid‑glass background respects the **Reduce Motion** setting for users with motion sensitivity.
+1. **No harsh lifts.** Cards do not pop up on hover.
+2. **Subtle light changes only.** Hover brightens the glass (box-shadow softens/expands).
+3. **Smooth transitions.** All transitions use `0.2s ease` or `cubic-bezier(0.22, 1, 0.36, 1)`.
+4. **Glass on glass.** Forms and overlays are also frosted glass — never opaque white boxes.
+5. **No solid colored backgrounds for buttons** except the primary gradient. Everything else uses glass.
+6. **Reduce Motion.** Animations can be toggled off; the Iridescence background can be toggled off.

@@ -7,7 +7,8 @@
   --cb-text: rgba(30, 25, 25, 0.88);
   --cb-text-soft: rgba(80, 50, 50, 0.65);
   --cb-heading: #1e1b4b;
-  --cb-gold: #6366f1; /* Indigo replace for red */
+  --cb-gold: #6366f1;
+  /* Indigo replace for red */
   --cb-gold-soft: rgba(99, 102, 241, 0.2);
   --cb-dark: #312e81;
   --cb-card-shadow:
@@ -34,52 +35,124 @@
 }
 
 @keyframes cb-bg-drift {
-  0%   { background-position: 0% 30%; }
-  33%  { background-position: 80% 60%; }
-  66%  { background-position: 20% 80%; }
-  100% { background-position: 0% 30%; }
+  0% {
+    background-position: 0% 30%;
+  }
+
+  33% {
+    background-position: 80% 60%;
+  }
+
+  66% {
+    background-position: 20% 80%;
+  }
+
+  100% {
+    background-position: 0% 30%;
+  }
 }
 
 @keyframes cb-float-soft {
-  0%,  100% { transform: translateY(0)    scale(1);    opacity: 0.6; }
-  50%       { transform: translateY(-14px) scale(1.04); opacity: 0.9; }
+
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translateY(-14px) scale(1.04);
+    opacity: 0.9;
+  }
 }
 
 @keyframes cb-fade-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes cb-shimmer {
-  0%   { background-position: -200% 0; }
-  100% { background-position:  200% 0; }
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 @keyframes cb-pulse-ring {
-  0%, 100% { box-shadow: 0 0 0  0px rgba(255, 77, 77, 0.3); }
-  50%      { box-shadow: 0 0 0 14px rgba(255, 77, 77, 0); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0px rgba(255, 77, 77, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 0 14px rgba(255, 77, 77, 0);
+  }
 }
 
 @keyframes cb-liquid-shimmer {
-  0%   { background-position: 0%   50%; }
-  100% { background-position: 200% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
 }
 
 /* Red glass border shimmer */
 @keyframes cb-iris-border {
-  0%   { border-color: rgba(255,255,255,0.9) rgba(255,200,200,0.6) rgba(255,100,100,0.3) rgba(255,200,200,0.6); }
-  25%  { border-color: rgba(255,200,200,0.6) rgba(255,255,255,0.9) rgba(255,200,200,0.6) rgba(255,100,100,0.3); }
-  50%  { border-color: rgba(255,100,100,0.3) rgba(255,200,200,0.6) rgba(255,255,255,0.9) rgba(255,200,200,0.6); }
-  75%  { border-color: rgba(255,200,200,0.6) rgba(255,100,100,0.3) rgba(255,200,200,0.6) rgba(255,255,255,0.9); }
-  100% { border-color: rgba(255,255,255,0.9) rgba(255,200,200,0.6) rgba(255,100,100,0.3) rgba(255,200,200,0.6); }
+  0% {
+    border-color: rgba(255, 255, 255, 0.9) rgba(255, 200, 200, 0.6) rgba(255, 100, 100, 0.3) rgba(255, 200, 200, 0.6);
+  }
+
+  25% {
+    border-color: rgba(255, 200, 200, 0.6) rgba(255, 255, 255, 0.9) rgba(255, 200, 200, 0.6) rgba(255, 100, 100, 0.3);
+  }
+
+  50% {
+    border-color: rgba(255, 100, 100, 0.3) rgba(255, 200, 200, 0.6) rgba(255, 255, 255, 0.9) rgba(255, 200, 200, 0.6);
+  }
+
+  75% {
+    border-color: rgba(255, 200, 200, 0.6) rgba(255, 100, 100, 0.3) rgba(255, 200, 200, 0.6) rgba(255, 255, 255, 0.9);
+  }
+
+  100% {
+    border-color: rgba(255, 255, 255, 0.9) rgba(255, 200, 200, 0.6) rgba(255, 100, 100, 0.3) rgba(255, 200, 200, 0.6);
+  }
 }
 
 /* Liquid glass inner highlight sweep */
 @keyframes cb-glass-sweep {
-  0%   { transform: translateX(-120%) skewX(-18deg); opacity: 0; }
-  8%   { opacity: 0.7; }
-  25%  { transform: translateX(120%)  skewX(-18deg); opacity: 0; }
-  100% { transform: translateX(120%)  skewX(-18deg); opacity: 0; }
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 0.7;
+  }
+
+  25% {
+    transform: translateX(120%) skewX(-18deg);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(120%) skewX(-18deg);
+    opacity: 0;
+  }
 }
 
 html {
@@ -94,22 +167,49 @@ body {
 }
 
 @keyframes cb-float-geo-1 {
-  0%   { transform: translate(0, 0) rotate(0deg) scale(1); }
-  33%  { transform: translate(10vw, -15vh) rotate(120deg) scale(1.1); }
-  66%  { transform: translate(-5vw, 10vh) rotate(240deg) scale(0.9); }
-  100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+
+  33% {
+    transform: translate(10vw, -15vh) rotate(120deg) scale(1.1);
+  }
+
+  66% {
+    transform: translate(-5vw, 10vh) rotate(240deg) scale(0.9);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(360deg) scale(1);
+  }
 }
 
 @keyframes cb-float-geo-2 {
-  0%   { transform: translate(0, 0) rotate(0deg); }
-  50%  { transform: translate(-15vw, -8vh) rotate(-180deg); }
-  100% { transform: translate(0, 0) rotate(-360deg); }
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(-15vw, -8vh) rotate(-180deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(-360deg);
+  }
 }
 
 @keyframes cb-float-geo-3 {
-  0%   { transform: translate(0, 0) rotate(45deg); }
-  50%  { transform: translate(8vw, 15vh) rotate(135deg); }
-  100% { transform: translate(0, 0) rotate(405deg); }
+  0% {
+    transform: translate(0, 0) rotate(45deg);
+  }
+
+  50% {
+    transform: translate(8vw, 15vh) rotate(135deg);
+  }
+
+  100% {
+    transform: translate(0, 0) rotate(405deg);
+  }
 }
 
 /* 1. Bright Blue Circle (Top Left) */
@@ -123,7 +223,7 @@ body::before {
   border-radius: 50%;
   background: #3b5bdb;
   animation: cb-float-geo-1 30s linear infinite;
-  z-index: 0;
+  z-index: -2;
   pointer-events: none;
 }
 
@@ -138,7 +238,7 @@ body::after {
   background: linear-gradient(135deg, #ff2a5f, #ff6b6b);
   clip-path: polygon(50% 10%, 10% 90%, 90% 90%);
   animation: cb-float-geo-2 25s linear infinite;
-  z-index: 0;
+  z-index: -2;
   pointer-events: none;
 }
 
@@ -154,7 +254,7 @@ body::after {
   background: linear-gradient(135deg, #7048e8, #9775fa);
   transform: rotate(20deg);
   animation: cb-float-geo-3 20s linear infinite;
-  z-index: 0;
+  z-index: -2;
   pointer-events: none;
 }
 
@@ -169,7 +269,7 @@ body::after {
   border-radius: 35%;
   background: linear-gradient(135deg, #82c91e, #a9e34b);
   animation: cb-float-geo-1 35s linear infinite reverse;
-  z-index: 0;
+  z-index: -2;
   pointer-events: none;
 }
 
@@ -184,7 +284,7 @@ html::before {
   border-radius: 50%;
   background: linear-gradient(135deg, #f59f00, #ffc03a);
   animation: cb-float-geo-2 28s linear infinite reverse;
-  z-index: 0;
+  z-index: -2;
   pointer-events: none;
 }
 
@@ -225,11 +325,11 @@ html::before {
     0 24px 80px rgba(0, 0, 0, 0.14),
     0 8px 32px rgba(0, 0, 0, 0.09),
     inset 0 1.5px 0 rgba(255, 255, 255, 1);
-  backdrop-filter: blur(40px) saturate(1.8);
-  -webkit-backdrop-filter: blur(40px) saturate(1.8);
+  backdrop-filter: blur(5px) saturate(1.8);
+  -webkit-backdrop-filter: blur(5px) saturate(1.8);
   min-height: calc(100svh - 24px);
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   overflow: hidden;
 }
 
@@ -328,27 +428,31 @@ html::before {
 }
 
 /* Original .cb-card styling overridden by liquid glass CSS below */
-  background: rgba(255, 255, 255, 0.15); /* translucent glass */
+.cb-card {
+  background: rgba(255, 255, 255, 0.15);
+  /* translucent glass */
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 20px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  transition: transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .cb-card:hover {
-  transform: translateY(-4px);
   box-shadow: 0 12px 48px rgba(0, 0, 0, 0.15);
   border-color: rgba(255, 255, 255, 0.4);
 }
+
+.cb-card {
   background: var(--cb-glass-bg-strong);
   border: 1px solid var(--cb-glass-border);
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
   backdrop-filter: blur(40px) saturate(1.8);
   -webkit-backdrop-filter: blur(40px) saturate(1.8);
-  transition:
-    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.35s,
     border-color 0.25s;
 }
@@ -365,12 +469,15 @@ html::before {
 .cb-grid-dashboard .cb-col:nth-child(1) .cb-card:nth-child(1) {
   animation-delay: 0.05s;
 }
+
 .cb-grid-dashboard .cb-col:nth-child(1) .cb-card:nth-child(2) {
   animation-delay: 0.1s;
 }
+
 .cb-grid-dashboard .cb-col:nth-child(2) .cb-card {
   animation-delay: 0.08s;
 }
+
 .cb-grid-dashboard .cb-col:nth-child(3) .cb-card {
   animation-delay: 0.12s;
 }
@@ -391,13 +498,11 @@ html::before {
 }
 
 .cb-mini-bar__track--stripe {
-  background: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 255, 255, 0.06),
-    rgba(255, 255, 255, 0.06) 6px,
-    rgba(255, 255, 255, 0.02) 6px,
-    rgba(255, 255, 255, 0.02) 12px
-  );
+  background: repeating-linear-gradient(-45deg,
+      rgba(255, 255, 255, 0.06),
+      rgba(255, 255, 255, 0.06) 6px,
+      rgba(255, 255, 255, 0.02) 6px,
+      rgba(255, 255, 255, 0.02) 12px);
 }
 
 .cb-stat-block__num {
@@ -709,12 +814,10 @@ html::before {
   position: absolute;
   inset: -2px;
   border-radius: var(--cb-radius);
-  background: linear-gradient(
-    120deg,
-    rgba(179, 136, 255, 0.15),
-    transparent 40%,
-    rgba(244, 196, 48, 0.12)
-  );
+  background: linear-gradient(120deg,
+      rgba(179, 136, 255, 0.15),
+      transparent 40%,
+      rgba(244, 196, 48, 0.12));
   opacity: 0.6;
   pointer-events: none;
   z-index: -1;
@@ -733,13 +836,11 @@ html::before {
   position: relative;
   /* More opaque/white base for true frosted Apple glass */
   background:
-    linear-gradient(
-      160deg,
+    linear-gradient(160deg,
       rgba(255, 255, 255, 0.8) 0%,
       rgba(255, 255, 255, 0.6) 35%,
       rgba(255, 255, 255, 0.5) 65%,
-      rgba(255, 255, 255, 0.7) 100%
-    );
+      rgba(255, 255, 255, 0.7) 100%);
   /* standard white border, no iridescent red/pink */
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: var(--cb-radius);
@@ -761,11 +862,9 @@ html::before {
 /* ---- Cards inside liquid glass main ---- */
 .cb-card {
   background:
-    linear-gradient(
-      150deg,
+    linear-gradient(150deg,
       rgba(255, 255, 255, 0.85) 0%,
-      rgba(255, 255, 255, 0.7) 100%
-    );
+      rgba(255, 255, 255, 0.7) 100%);
   border: 1px solid rgba(255, 255, 255, 0.8);
   box-shadow:
     0 12px 32px rgba(0, 0, 0, 0.04),
@@ -780,7 +879,6 @@ html::before {
 }
 
 .cb-card:hover {
-  transform: translateY(-3px);
   border-color: rgba(255, 255, 255, 0.85);
   box-shadow:
     0 20px 50px rgba(200, 80, 80, 0.08),
@@ -807,13 +905,11 @@ html::before {
 
 .cb-nav-liquid__blob {
   background:
-    linear-gradient(
-      115deg,
+    linear-gradient(115deg,
       rgba(255, 255, 255, 0.96),
       rgba(255, 230, 230, 0.72),
       rgba(255, 200, 200, 0.88),
-      rgba(255, 255, 255, 0.96)
-    );
+      rgba(255, 255, 255, 0.96));
   background-size: 300% 100%;
   border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow:
@@ -835,7 +931,7 @@ html::before {
   border-color: rgba(255, 255, 255, 0.55);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .cb-icon-btn:hover {
@@ -894,7 +990,7 @@ html::before {
 .cb-assignments-dark {
   background: linear-gradient(150deg, rgba(38, 20, 20, 0.82), rgba(56, 30, 30, 0.72));
   border: 1px solid rgba(255, 100, 100, 0.15);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 /* ---- Week bars ---- */
@@ -920,9 +1016,17 @@ html::before {
 }
 
 /* ---- Progress dots ---- */
-.cb-dot--high   { background: #ff4d4d; }
-.cb-dot--medium { background: #ff8c8c; }
-.cb-dot--low    { background: #ffbaba; }
+.cb-dot--high {
+  background: #ff4d4d;
+}
+
+.cb-dot--medium {
+  background: #ff8c8c;
+}
+
+.cb-dot--low {
+  background: #ffbaba;
+}
 
 /* ---- Seg bars ---- */
 .cb-seg-bar span.on {
@@ -1000,19 +1104,30 @@ html::before {
   backdrop-filter: blur(8px) !important;
   -webkit-backdrop-filter: blur(8px) !important;
   border: 1px solid rgba(255, 255, 255, 0.3) !important;
-  box-shadow: 
+  box-shadow:
     0 8px 32px rgba(0, 0, 0, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.5),
     inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 0 56px 28px rgba(255, 255, 255, 0.8) !important; /* Cap alpha at 0.8 for valid intense glow */
+    inset 0 0 56px 28px rgba(255, 255, 255, 0.8) !important;
+  /* Cap alpha at 0.8 for valid intense glow */
   position: relative;
   overflow: hidden;
 }
 
 /* Match requested border radii structure proportionately */
-.cb-shell { border-radius: 32px !important; }
-.cb-nav-liquid { border-radius: 999px !important; }
-.cb-card, .cb-main, .cb-glass { border-radius: 20px !important; }
+.cb-shell {
+  border-radius: 32px !important;
+}
+
+.cb-nav-liquid {
+  border-radius: 999px !important;
+}
+
+.cb-card,
+.cb-main,
+.cb-glass {
+  border-radius: 20px !important;
+}
 
 
 
@@ -1023,11 +1138,11 @@ html::before {
 /* Layer 1: Most Background (Shell / App Container) */
 /* Thickest glass, heavily blurs the vibrant background */
 .cb-shell {
-  background: rgba(255, 255, 255, 0.35) !important;
-  backdrop-filter: blur(64px) saturate(2) !important;
-  -webkit-backdrop-filter: blur(64px) saturate(2) !important;
+  background: rgba(255, 255, 255, 0.40) !important;
+  backdrop-filter: blur(50px) saturate(2) !important;
+  -webkit-backdrop-filter: blur(50px) saturate(2) !important;
   border: 1px solid rgba(255, 255, 255, 0.4) !important;
-  box-shadow: 
+  box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.7),
     inset 1px 0 2px rgba(255, 255, 255, 0.4),
     inset -1px 0 2px rgba(255, 255, 255, 0.1),
@@ -1056,7 +1171,7 @@ html::before {
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
   border: 1px solid rgba(255, 255, 255, 0.5) !important;
-  box-shadow: 
+  box-shadow:
     0 24px 60px rgba(0, 0, 0, 0.05),
     0 8px 16px rgba(0, 0, 0, 0.03),
     inset 0 1px 1px rgba(255, 255, 255, 1),
@@ -1148,19 +1263,23 @@ html::before {
 }
 
 /* Glossy Progress & Bar styling */
-.cb-mini-bar__track, .cb-bar-week__bar, .cb-timer-ring__fg {
-  box-shadow: 
+.cb-mini-bar__track,
+.cb-bar-week__bar,
+.cb-timer-ring__fg {
+  box-shadow:
     inset 0 1px 2px rgba(255, 255, 255, 0.4),
     0 2px 8px rgba(99, 102, 241, 0.2) !important;
 }
 
-.cb-mini-bar__fill, .cb-bar-week__bar {
+.cb-mini-bar__fill,
+.cb-bar-week__bar {
   background: linear-gradient(180deg, #818cf8, #4f46e5) !important;
   position: relative;
   overflow: hidden;
 }
 
-.cb-mini-bar__fill::after, .cb-bar-week__bar::after {
+.cb-mini-bar__fill::after,
+.cb-bar-week__bar::after {
   content: '';
   position: absolute;
   top: 0;
@@ -1187,4 +1306,13 @@ html::before {
   .cb-grid-dashboard {
     gap: 20px !important;
   }
+}
+
+/* Hide floating shapes when Iridescence is active */
+body.hide-shapes::before,
+body.hide-shapes::after,
+body.hide-shapes #root::before,
+body.hide-shapes #root::after,
+html:has(body.hide-shapes)::before {
+  display: none !important;
 }

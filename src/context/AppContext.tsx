@@ -24,6 +24,10 @@ const emptyState: AppState = {
   tasks: [],
   studyHoursThisWeek: 0,
   aiQueriesUsed: 0,
+  activeBlockId: null,
+  role: null,
+  blockCode: null,
+  memberCount: 0,
 }
 
 export function AppProvider({ children }: { children: ReactNode }) {
@@ -37,18 +41,19 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const uid = user.uid
     const unsubs: Array<() => void> = []
 
+    // Subscribe to user doc
     unsubs.push(
       onSnapshot(doc(db, 'users', uid), (snap) => {
         const d = snap.data()
         setApp((s) => ({
           ...s,
           userName: (d?.displayName as string) ?? user.displayName ?? 'Student',
-          studyHoursThisWeek:
-            typeof d?.studyHoursThisWeek === 'number' ? d.studyHoursThisWeek : 0,
+          studyHoursThisWeek: typeof d?.studyHoursThisWeek === 'number' ? d.studyHoursThisWeek : 0,
           aiQueriesUsed: typeof d?.aiQueriesUsed === 'number' ? d.aiQueriesUsed : 0,
+          activeBlockId: d?.activeBlockId ?? null,
         }))
         setDataReady(true)
-      }),
+      })
     )
 
     unsubs.push(
@@ -85,6 +90,49 @@ export function AppProvider({ children }: { children: ReactNode }) {
       unsubs.forEach((u) => u())
     }
   }, [user])
+
+  // Subscribe to block member doc for role – re-runs when activeBlockId changes
+  useEffect(() => {
+    if (!user || !app.activeBlockId) {
+      setApp((s) => ({ ...s, role: null }))
+      return
+    }
+    const db = getDb()
+    const unsub = onSnapshot(
+      doc(db, 'blocks', app.activeBlockId, 'members', user.uid),
+      (snap) => {
+        const d = snap.data()
+        const r = d?.role
+        setApp((s) => ({
+          ...s,
+          role:
+            r === 'rep' || r === 'officer' || r === 'member' ? r : 'member',
+        }))
+      }
+    )
+    return () => unsub()
+  }, [user, app.activeBlockId])
+
+  // Subscribe to the block document for display info
+  useEffect(() => {
+    if (!app.activeBlockId) {
+      setApp((s) => ({ ...s, blockCode: null, memberCount: 0 }))
+      return
+    }
+    const db = getDb()
+    const unsub = onSnapshot(
+      doc(db, 'blocks', app.activeBlockId),
+      (snap) => {
+        const d = snap.data()
+        setApp((s) => ({
+          ...s,
+          blockCode: (d?.blockCode as string) ?? null,
+          memberCount: typeof d?.memberCount === 'number' ? d.memberCount : 0,
+        }))
+      }
+    )
+    return () => unsub()
+  }, [app.activeBlockId])
 
   const setUserName = useCallback(
     (name: string) => {
@@ -198,6 +246,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const value = useMemo<AppContextValue>(
     () => ({
       dataReady,
+      activeBlockId: app.activeBlockId,
+      role: app.role,
+      blockCode: app.blockCode,
+      memberCount: app.memberCount,
       userName: app.userName,
       setUserName,
       subjects: app.subjects,
@@ -217,6 +269,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
     }),
     [
       dataReady,
+      app.activeBlockId,
+      app.role,
+      app.blockCode,
+      app.memberCount,
       app.userName,
       app.subjects,
       app.tasks,
