@@ -1,6 +1,6 @@
 # Campus Buddy 🎓
 
-Campus Buddy is a modern, student-run web application designed specifically for Filipino college blocks (e.g., CS-1203). It serves as a centralized hub for block sections to track homework, manage tasks, post announcements, and view their curriculum roadmap.
+Campus Buddy is a modern, student-run web application. It serves as a centralized hub for block sections to track homework, manage tasks, post announcements, and view their curriculum roadmap.
 
 Built with an Apple-inspired **liquid glassmorphism** aesthetic, the app is fast, fully responsive, and highly visual.
 
