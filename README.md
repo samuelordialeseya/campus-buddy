@@ -1,73 +1,92 @@
-# React + TypeScript + Vite
+# Campus Buddy 🎓
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Campus Buddy is a modern, student-run web application designed specifically for Filipino college blocks (e.g., CS-1203). It serves as a centralized hub for block sections to track homework, manage tasks, post announcements, and view their curriculum roadmap.
 
-Currently, two official plugins are available:
+Built with an Apple-inspired **liquid glassmorphism** aesthetic, the app is fast, fully responsive, and highly visual.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🚀 Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Block Management:** Create a new block or join an existing one using a unique 6-character code.
+- **Role-Based Access Control:** Built-in permissions for **Block Reps**, **Officers**, and **Members**. Only authorized students can post homework or manage the curriculum.
+- **Dashboard:** A dynamic homepage showing a quick overview of due tasks, subjects, and study progress.
+- **Homework & Tasks:** Track upcoming deadlines. Members can view tasks, while Reps and Officers can post new assignments.
+- **Block Directory:** View all members of your block section. Reps can promote or demote officers.
+- **Subjects & Curriculum:** A dedicated section to track the block's current subjects (with schedules and professors) and the complete degree curriculum roadmap across all years.
+- **Iridescence Mode:** An optional interactive, shader-driven liquid light background for a premium visual experience.
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠 Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Frontend:** React 18, TypeScript, Vite
+- **Routing:** React Router v6
+- **Styling:** Vanilla CSS with custom glassmorphism design tokens (`glass-theme.css`)
+- **Backend & Auth:** Firebase (Firestore Database, Firebase Authentication)
+- **Icons:** React Icons (Material Design)
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🎨 Design Philosophy
+
+The UI uses an **Apple-inspired Glassmorphism & Liquid Glass** approach:
+- Frosted glass panels over a vibrant, animated pastel background.
+- Heavy use of `backdrop-filter: blur(...)` to create a sense of depth without solid shadows.
+- No dark mode — the application embraces the light spectrum with deep indigo accents and soft shadows.
+
+Check out the `UI_DESCRIPTIONS.md` file for full design token details.
+
+---
+
+## 📦 Local Development
+
+### Prerequisites
+- Node.js (v18+)
+- Firebase CLI (`npm install -g firebase-tools`)
+
+### Setup
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/samuelordialeseya/campus-buddy.git
+   cd campus-buddy
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Environment Variables:**
+   Create a `.env` file in the root directory and add your Firebase configuration:
+   ```env
+   VITE_FIREBASE_API_KEY="your-api-key"
+   VITE_FIREBASE_AUTH_DOMAIN="your-auth-domain"
+   VITE_FIREBASE_PROJECT_ID="your-project-id"
+   VITE_FIREBASE_STORAGE_BUCKET="your-storage-bucket"
+   VITE_FIREBASE_MESSAGING_SENDER_ID="your-sender-id"
+   VITE_FIREBASE_APP_ID="your-app-id"
+   ```
+
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+### Firebase Deployment
+To deploy the security rules:
+```bash
+npx firebase deploy --only firestore:rules
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+To build and deploy the app to Firebase Hosting:
+```bash
+npm run build
+npx firebase deploy --only hosting
 ```
+
+---
+
+## 📝 License
+This project is proprietary and built for Campus Buddy.
