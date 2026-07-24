@@ -27,9 +27,10 @@ export function Layout() {
   const loc = useLocation();
 
   const currentPath = loc.pathname.replace(/^\//, '');
-  // Homework renders its own rich page-level header, so suppress the topbar title for that route
+  // These pages render their own rich page-level headers, so suppress the topbar title
   const rawTitle = PAGE_TITLES[currentPath] || (currentPath ? currentPath.charAt(0).toUpperCase() + currentPath.slice(1) : 'Dashboard');
-  const pageTitle = currentPath === 'homework' ? '' : rawTitle;
+  const suppressedRoutes = ['homework', 'announcements', 'members']
+  const pageTitle = suppressedRoutes.includes(currentPath) ? '' : rawTitle;
 
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [draftName, setDraftName] = useState(userName);
