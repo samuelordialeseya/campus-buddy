@@ -175,8 +175,8 @@ export function Announcements() {
                       </div>
                     </div>
                   </div>
-                  {ann.pinned && (
-                    <div style={{ color: '#f59e0b', fontSize: '1.2rem', title: 'Pinned' }}>📌</div>
+                   {ann.pinned && (
+                    <div style={{ color: '#f59e0b', fontSize: '1.2rem' }} title="Pinned">📌</div>
                   )}
                 </div>
 
