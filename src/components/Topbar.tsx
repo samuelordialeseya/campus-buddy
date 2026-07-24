@@ -1,5 +1,5 @@
 import React from 'react';
-import { MdOutlineMailOutline, MdOutlineSearch, MdMenu } from 'react-icons/md';
+import { MdMenu } from 'react-icons/md';
 
 interface TopbarProps {
   title: string;
@@ -20,17 +20,7 @@ export function Topbar({ title, onMenuClick }: TopbarProps) {
         </h1>
       </div>
 
-      <div className="cb-topbar__actions">
-        <button className="cb-icon-btn cb-topbar__icon" aria-label="Messages">
-          <MdOutlineMailOutline size={22} />
-        </button>
-        <button className="cb-icon-btn cb-topbar__icon" aria-label="Search">
-          <MdOutlineSearch size={22} />
-        </button>
-        <div className="cb-topbar__avatar">
-          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Admin" alt="User" />
-        </div>
-      </div>
+      {/* Actions removed per user request */}
     </header>
   );
 }

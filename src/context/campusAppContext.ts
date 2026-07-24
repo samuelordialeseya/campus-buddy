@@ -3,6 +3,10 @@ import type { Subject, Task, TaskStatus } from '../types'
 
 export interface AppContextValue {
   dataReady: boolean
+  activeBlockId: string | null
+  role: 'rep' | 'officer' | 'member' | null
+  blockCode: string | null
+  memberCount: number
   userName: string
   setUserName: (name: string) => void
   subjects: Subject[]

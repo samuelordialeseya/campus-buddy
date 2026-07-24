@@ -11,13 +11,14 @@ import {
   startOfDay,
   startOfWeek,
 } from 'date-fns'
+import { collection, query, where, orderBy, limit, onSnapshot } from 'firebase/firestore'
+import { getDb } from '../lib/firebase'
 import { useApp } from '../context/useApp'
 import {
   IconCheck,
   IconCircle,
   IconPause,
   IconPlay,
-  IconSparkles,
 } from '../components/Icons'
 import { BentoCardWrapper, GlobalSpotlight } from '../components/MagicBento'
 
@@ -46,7 +47,6 @@ export function Dashboard() {
     tasks,
     subjects,
     studyHoursThisWeek,
-    aiQueriesUsed,
     toggleTaskDone,
     addTask,
   } = useApp()
@@ -84,6 +84,27 @@ export function Dashboard() {
 
   // ── Quick add task ────────────────────────────────────────────────────────────
   const [quickTask, setQuickTask] = useState('')
+  
+  // ── Upcoming Calendar Events ──────────────────────────────────────────────────
+  const [upcomingEvents, setUpcomingEvents] = useState<any[]>([])
+  const { activeBlockId } = useApp()
+  
+  useEffect(() => {
+    if (!activeBlockId) return
+    const db = getDb()
+    const todayStr = new Date().toISOString()
+    const q = query(
+      collection(db, 'blocks', activeBlockId, 'calendar'),
+      where('date', '>=', todayStr),
+      orderBy('date', 'asc'),
+      limit(3)
+    )
+    const unsub = onSnapshot(q, (snap) => {
+      setUpcomingEvents(snap.docs.map(d => ({ id: d.id, ...d.data() })))
+    })
+    return () => unsub()
+  }, [activeBlockId])
+
   const addQuickTask = () => {
     const t = quickTask.trim()
     if (!t) return
@@ -96,19 +117,23 @@ export function Dashboard() {
     setQuickTask('')
   }
 
-  // ── AI draft ──────────────────────────────────────────────────────────────────
-  const [aiDraft, setAiDraft] = useState('')
-  const sendQuickAi = () => {
-    const q = aiDraft.trim()
-    navigate('/ai', q ? { state: { prefilled: q } } : undefined)
-    setAiDraft('')
-  }
+  // ── AI draft removed ──
 
   // ── Derived data ──────────────────────────────────────────────────────────────
   const today = startOfDay(new Date())
 
+  // Safe date parser to prevent crashes with date-fns
+  const safeParseDate = (dateStr: string | undefined): Date | null => {
+    if (!dateStr) return null;
+    const d = parseISO(dateStr);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
   const dueToday = useMemo(
-    () => tasks.filter((t) => isSameDay(parseISO(t.deadline), today)),
+    () => tasks.filter((t) => {
+      const d = safeParseDate(t.deadline);
+      return d ? isSameDay(d, today) : false;
+    }),
     [tasks, today],
   )
   const completedCount = tasks.filter((t) => t.status === 'done').length
@@ -120,8 +145,18 @@ export function Dashboard() {
   const upcoming = useMemo(
     () =>
       [...tasks]
-        .filter((t) => t.status === 'todo' && isAfter(parseISO(t.deadline), today))
-        .sort((a, b) => parseISO(a.deadline).getTime() - parseISO(b.deadline).getTime())
+        .filter((t) => {
+          if (t.status !== 'todo') return false;
+          const d = safeParseDate(t.deadline);
+          return d ? isAfter(d, today) : false;
+        })
+        .sort((a, b) => {
+          const dA = safeParseDate(a.deadline);
+          const dB = safeParseDate(b.deadline);
+          const tA = dA ? dA.getTime() : 0;
+          const tB = dB ? dB.getTime() : 0;
+          return tA - tB;
+        })
         .slice(0, 5),
     [tasks, today],
   )
@@ -162,9 +197,6 @@ export function Dashboard() {
             <div className="cb-hero-actions">
               <button type="button" className="cb-bento-btn cb-hero-btn" onClick={() => navigate('/tasks')}>
                 View Tasks →
-              </button>
-              <button type="button" className="cb-bento-btn cb-hero-btn--ghost" onClick={() => navigate('/ai')}>
-                <IconSparkles /> Ask AI
               </button>
             </div>
           </div>
@@ -281,7 +313,9 @@ export function Dashboard() {
                       </td>
                       <td className="cb-tt-title">{t.title}</td>
                       <td className="cb-tt-subj">{subj?.name ?? '—'}</td>
-                      <td className="cb-tt-date">{format(parseISO(t.deadline), 'MMM d')}</td>
+                      <td className="cb-tt-date">
+                        {safeParseDate(t.deadline) ? format(safeParseDate(t.deadline)!, 'MMM d') : 'No Date'}
+                      </td>
                       <td>
                         <span className="cb-tt-priority" style={{ background: `${PRIORITY_COLOR[t.priority]}22`, color: PRIORITY_COLOR[t.priority] }}>
                           {t.priority}
@@ -328,7 +362,8 @@ export function Dashboard() {
           <ul className="cb-deadline-list">
             {upcoming.length === 0 && <li className="cb-deadline-empty">No upcoming tasks 🎉</li>}
             {upcoming.map(t => {
-              const daysLeft = differenceInDays(parseISO(t.deadline), today)
+              const d = safeParseDate(t.deadline);
+              const daysLeft = d ? differenceInDays(d, today) : 0;
               return (
                 <li key={t.id} className="cb-deadline-item">
                   <span className="cb-deadline-dot" style={{ background: PRIORITY_COLOR[t.priority] }} />
@@ -338,27 +373,49 @@ export function Dashboard() {
                       {daysLeft === 0 ? 'Due today' : daysLeft === 1 ? 'Tomorrow' : `In ${daysLeft} days`}
                     </span>
                   </div>
-                  <span className="cb-deadline-date">{format(parseISO(t.deadline), 'MMM d')}</span>
+                  <span className="cb-deadline-date">
+                    {safeParseDate(t.deadline) ? format(safeParseDate(t.deadline)!, 'MMM d') : 'No Date'}
+                  </span>
                 </li>
               )
             })}
           </ul>
         </BentoCardWrapper>
 
-        {/* ── ROW 4 COL 3: AI assistant ── */}
-        <BentoCardWrapper className="cb-card cb-bento-card cb-bento--ai magic-bento-card--border-glow" enableTilt={false} clickEffect>
-          <div className="cb-ai-header">
-            <IconSparkles />
-            <span className="cb-bento-label">AI Assistant</span>
-            <span className="cb-ai-queries">{aiQueriesUsed} queries</span>
+        {/* ── ROW 4 COL 3: Upcoming Calendar Events ── */}
+        <BentoCardWrapper className="cb-card cb-bento-card cb-bento--events magic-bento-card--border-glow" enableTilt={false} clickEffect>
+          <div className="cb-bento-head">
+            <span className="cb-bento-label">Upcoming Events</span>
+            <button type="button" className="cb-bento-link" onClick={() => navigate('/calendar')}>View all →</button>
           </div>
-          <textarea className="cb-ai-textarea" rows={3}
-            placeholder="Summarize notes, plan your week, explain a concept…"
-            value={aiDraft} onChange={e => setAiDraft(e.target.value)} />
-          <button type="button" className="cb-bento-btn cb-bento-btn--ai" onClick={sendQuickAi}>
-            <IconSparkles /> Ask AI
-          </button>
+          <ul className="cb-deadline-list">
+            {upcomingEvents.length === 0 && <li className="cb-deadline-empty">No upcoming events 📅</li>}
+            {upcomingEvents.map(ev => {
+              const d = safeParseDate(ev.date);
+              const daysLeft = d ? differenceInDays(d, today) : 0;
+              return (
+                <li key={ev.id} className="cb-deadline-item">
+                  <div className="cb-deadline-info">
+                    <span className="cb-deadline-title" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+                      <span className={`cb-type-badge cb-type-badge--${ev.type}`}>{ev.type}</span>
+                      {ev.title}
+                    </span>
+                    <span className="cb-deadline-sub">
+                      {daysLeft === 0 ? 'Today' : daysLeft === 1 ? 'Tomorrow' : `In ${daysLeft} days`}
+                    </span>
+                  </div>
+                  <span className="cb-deadline-date">
+                    {safeParseDate(ev.date) ? format(safeParseDate(ev.date)!, 'MMM d') : 'No Date'}
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
         </BentoCardWrapper>
+
+
+
+
 
       </div>
     </div>

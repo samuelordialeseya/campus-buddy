@@ -13,6 +13,7 @@ export interface Task {
 
 export interface Subject {
   id: string
+  code?: string
   name: string
 }
 
@@ -29,4 +30,8 @@ export interface AppState {
   tasks: Task[]
   studyHoursThisWeek: number
   aiQueriesUsed: number
+  activeBlockId: string | null
+  role: 'rep' | 'officer' | 'member' | null
+  blockCode: string | null
+  memberCount: number
 }

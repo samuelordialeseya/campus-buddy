@@ -17,8 +17,8 @@
   border-radius: 16px;
   border: 1px solid var(--cb-glass-border);
   background: var(--cb-glass);
-  backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
   font-weight: 400;
   overflow: hidden;
   transition: all 0.3s ease;
@@ -30,7 +30,6 @@
 }
 
 .magic-bento-card:hover {
-  transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
 }
 
