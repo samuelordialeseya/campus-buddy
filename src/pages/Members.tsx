@@ -24,7 +24,7 @@ export function Members() {
   const { activeBlockId, blockCode } = useApp()
   const { isRep, role: currentUserRole } = useRole()
   const [members, setMembers] = useState<Member[]>([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
   const [editMode, setEditMode] = useState(false)
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null)
 
@@ -93,7 +93,7 @@ export function Members() {
       <div className="cb-page" aria-live="polite">
         <div className="cb-topbar">
           <div className="cb-topbar__left">
-            <h1 className="cb-page-title">Members</h1>
+            <span className="cb-count-badge">Loading…</span>
           </div>
         </div>
         <div className="cb-page-content">
@@ -107,8 +107,9 @@ export function Members() {
     <div className="cb-page cb-members-page">
       <div className="cb-topbar">
         <div className="cb-topbar__left">
-          <h1 className="cb-page-title">{blockCode ? `${blockCode} Members` : 'Members'}</h1>
-          <span className="cb-badge cb-badge--neutral">{members.length} student{members.length !== 1 ? 's' : ''}</span>
+          {!loading && (
+            <span className="cb-count-badge">{members.length} member{members.length !== 1 ? 's' : ''}</span>
+          )}
         </div>
         <div className="cb-topbar__right">
           {isRep && (
@@ -126,20 +127,24 @@ export function Members() {
       </div>
 
       <div className="cb-page-content">
-        <div className="cb-members-grid">
+        <div className="cb-cards-grid">
           {members.map((m) => {
             const canEditThisUser = editMode && isRep && m.role !== 'rep'
             const isDropdownOpen = openDropdownId === m.uid
 
             return (
-              <div key={m.uid} className={`cb-member-card ${canEditThisUser ? 'cb-member-card--editable' : ''}`}>
-                <div className="cb-member-card__avatar">
-                  <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(m.displayName)}`} alt={m.displayName} />
+              <div key={m.uid} className={`cb-glass-card ${canEditThisUser ? 'cb-member-card--editable' : ''}`} style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '16px' }}>
+                <div style={{
+                  width: 48, height: 48, borderRadius: '50%', overflow: 'hidden',
+                  border: '2px solid rgba(255, 255, 255, 0.8)', flexShrink: 0,
+                  background: 'rgba(0,0,0,0.05)'
+                }}>
+                  <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(m.displayName)}`} alt={m.displayName} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 
-                <div className="cb-member-card__info">
-                  <div className="cb-member-card__name">{m.displayName}</div>
-                  {m.email && <div className="cb-member-card__email">{m.email}</div>}
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--cb-heading)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginBottom: '2px' }}>{m.displayName}</div>
+                  {m.email && <div style={{ fontSize: '0.75rem', color: 'var(--cb-text-soft)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{m.email}</div>}
                 </div>
 
                 <div className="cb-member-card__role">
@@ -149,19 +154,19 @@ export function Members() {
                         className={`cb-role-badge cb-role-badge--${m.role} cb-role-badge--interactive`}
                         onClick={() => setOpenDropdownId(isDropdownOpen ? null : m.uid)}
                       >
-                        {m.role === 'rep' ? 'Rep' : m.role === 'officer' ? 'Officer' : 'Member'} ▾
+                        {m.role} ▾
                       </button>
                       
                       {isDropdownOpen && (
-                        <div className="cb-role-dropdown-menu">
-                          <button onClick={() => void handleRoleChange(m.uid, 'officer')}>Make Officer</button>
-                          <button onClick={() => void handleRoleChange(m.uid, 'member')}>Make Member</button>
+                        <div className="cb-role-dropdown-menu" style={{ background: 'rgba(255,255,255,0.95)', border: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 8px 24px rgba(0,0,0,0.1)' }}>
+                          <button style={{ color: 'var(--cb-text)' }} onClick={() => void handleRoleChange(m.uid, 'officer')}>Make Officer</button>
+                          <button style={{ color: 'var(--cb-text)' }} onClick={() => void handleRoleChange(m.uid, 'member')}>Make Member</button>
                         </div>
                       )}
                     </div>
                   ) : (
                     <span className={`cb-role-badge cb-role-badge--${m.role}`}>
-                      {m.role === 'rep' ? 'Block Rep' : m.role === 'officer' ? 'Officer' : 'Member'}
+                      {m.role}
                     </span>
                   )}
                 </div>

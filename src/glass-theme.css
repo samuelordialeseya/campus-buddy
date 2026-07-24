@@ -1316,3 +1316,9 @@ body.hide-shapes #root::after,
 html:has(body.hide-shapes)::before {
   display: none !important;
 }
+
+/* High visibility white topbar title only */
+.cb-topbar__title {
+  color: #ffffff !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.6) !important;
+}

@@ -7,7 +7,12 @@ import { Tasks } from './pages/Tasks'
 import { Onboarding } from './pages/Onboarding'
 import { Members } from './pages/Members'
 import { Subjects } from './pages/Subjects'
-import { Curriculum } from './pages/Curriculum'
+import { Homework } from './pages/Homework'
+import { Announcements } from './pages/Announcements'
+import { Files } from './pages/Files'
+import { CalendarPage } from './pages/CalendarPage'
+
+
 import { Login } from './pages/Login'
 
 function AuthenticatedShell() {
@@ -43,10 +48,16 @@ export default function App() {
         <Route element={<AuthenticatedShell />}>
           <Route element={<BlockGuard />}>
             <Route path="/" element={<Dashboard />} />
+            <Route path="/homework" element={<Homework />} />
             <Route path="/tasks" element={<Tasks />} />
+            <Route path="/announcements" element={<Announcements />} />
+
             <Route path="/members" element={<Members />} />
             <Route path="/subjects" element={<Subjects />} />
-            <Route path="/curriculum" element={<Curriculum />} />
+            <Route path="/files" element={<Files />} />
+            <Route path="/calendar" element={<CalendarPage />} />
+
+
           </Route>
         </Route>
       </Route>

@@ -36,10 +36,10 @@ const emptyForm = {
 }
 
 export function Subjects() {
-  const { activeBlockId } = useApp()
+  const { activeBlockId, tasks } = useApp()
   const { isRep } = useRole()
   const [subjects, setSubjects] = useState<Subject[]>([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
   const [showForm, setShowForm] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
   const [form, setForm] = useState(emptyForm)
@@ -103,20 +103,18 @@ export function Subjects() {
     if (!activeBlockId) return
     try {
       await deleteDoc(doc(getDb(), 'blocks', activeBlockId, 'subjects', id))
+      setDeleteConfirm(null)
     } catch (err) {
       console.error('Failed to delete subject:', err)
       alert('Failed to delete. Please try again.')
-    } finally {
-      setDeleteConfirm(null)
     }
   }
 
   return (
-    <div className="cb-page cb-subjects-page">
+    <div className="cb-page">
       <div className="cb-topbar">
         <div className="cb-topbar__left">
-          <h1 className="cb-page-title">Subjects</h1>
-          <span className="cb-badge cb-badge--neutral">{subjects.length} subject{subjects.length !== 1 ? 's' : ''}</span>
+          <span className="cb-count-badge">{subjects.length} class{subjects.length !== 1 ? 'es' : ''}</span>
         </div>
         <div className="cb-topbar__right">
           {isRep && !showForm && (
@@ -126,26 +124,24 @@ export function Subjects() {
       </div>
 
       <div className="cb-page-content">
-        {/* Add/Edit Form */}
-        {showForm && isRep && (
+        {/* Form Modal / Inline Form */}
+        {showForm && (
           <form className="cb-subject-form" onSubmit={handleSubmit}>
-            <div className="cb-subject-form__title">
-              {editingId ? 'Edit Subject' : 'Add New Subject'}
-            </div>
+            <div className="cb-subject-form__title">{editingId ? 'Edit Subject' : 'New Subject'}</div>
             <div className="cb-subject-form__grid">
               <div className="cb-form-group">
-                <label>Subject Code</label>
+                <label>Course Code</label>
                 <input className="cb-input" required placeholder="e.g. CSIT211" value={form.code}
-                  onChange={e => setForm(f => ({ ...f, code: e.target.value.toUpperCase() }))} />
+                  onChange={e => setForm(f => ({ ...f, code: e.target.value }))} />
               </div>
-              <div className="cb-form-group">
+              <div className="cb-form-group" style={{ gridColumn: 'span 2' }}>
                 <label>Subject Name</label>
                 <input className="cb-input" required placeholder="e.g. Data Structures" value={form.name}
                   onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
               </div>
-              <div className="cb-form-group">
-                <label>Professor</label>
-                <input className="cb-input" required placeholder="e.g. Prof. Santos" value={form.professor}
+              <div className="cb-form-group" style={{ gridColumn: 'span 2' }}>
+                <label>Professor / Instructor</label>
+                <input className="cb-input" required placeholder="e.g. Dr. Ada Lovelace" value={form.professor}
                   onChange={e => setForm(f => ({ ...f, professor: e.target.value }))} />
               </div>
               <div className="cb-form-group">
@@ -191,40 +187,57 @@ export function Subjects() {
             {isRep && <div className="cb-empty-state__sub">Click "Add Subject" to get started.</div>}
           </div>
         ) : (
-          <div className="cb-subjects-grid">
-            {subjects.map(s => (
-              <div key={s.id} className={`cb-subject-card cb-subject-card--${s.type}`}>
-                <div className="cb-subject-card__header">
-                  <div>
-                    <div className="cb-subject-card__code">{s.code}</div>
-                    <span className={`cb-type-badge cb-type-badge--${s.type}`}>{s.type}</span>
-                  </div>
-                  <div className="cb-subject-card__units">{s.units} <span>units</span></div>
-                </div>
-                <div className="cb-subject-card__name">{s.name}</div>
-                <div className="cb-subject-card__details">
-                  <div className="cb-subject-card__detail">👤 {s.professor}</div>
-                  <div className="cb-subject-card__detail">🕐 {s.schedule}</div>
-                  <div className="cb-subject-card__detail">📍 {s.room}</div>
-                </div>
-                {isRep && (
-                  <div className="cb-subject-card__actions">
-                    {deleteConfirm === s.id ? (
-                      <>
-                        <span className="cb-subject-card__confirm-text">Delete?</span>
-                        <button className="cb-btn cb-btn--danger cb-btn--sm" onClick={() => void handleDelete(s.id)}>Yes</button>
-                        <button className="cb-btn cb-btn--secondary cb-btn--sm" onClick={() => setDeleteConfirm(null)}>No</button>
-                      </>
-                    ) : (
-                      <>
-                        <button className="cb-btn cb-btn--secondary cb-btn--sm" onClick={() => openEdit(s)}>Edit</button>
-                        <button className="cb-btn cb-btn--danger cb-btn--sm" onClick={() => setDeleteConfirm(s.id)}>Delete</button>
-                      </>
+          <div className="cb-cards-grid">
+            {subjects.map(s => {
+              // Count open tasks for this subject
+              const openTasks = tasks.filter(t => t.subjectId === s.id && t.status === 'todo').length
+
+              return (
+                <div key={s.id} className="cb-glass-card" style={{ padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                    <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                      <div style={{ 
+                        width: 4, height: 32, borderRadius: 2, 
+                        background: s.type === 'lecture' ? '#6366f1' : '#f59e0b'
+                      }} />
+                      <div>
+                        <h3 style={{ fontSize: '1.1rem', fontWeight: 600, color: 'var(--cb-heading)', margin: 0 }}>{s.code}</h3>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--cb-text-soft)', marginTop: 2 }}>{s.name}</div>
+                      </div>
+                    </div>
+                    {openTasks > 0 && (
+                      <span className="cb-badge cb-badge--neutral" style={{ background: '#ef444422', color: '#ef4444', border: '1px solid #ef444433' }}>
+                        {openTasks} open task{openTasks !== 1 ? 's' : ''}
+                      </span>
                     )}
                   </div>
-                )}
-              </div>
-            ))}
+                  
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', fontSize: '0.8rem', color: 'var(--cb-text)', background: 'rgba(0,0,0,0.02)', padding: '12px', borderRadius: '8px' }}>
+                    <div style={{ display: 'flex', gap: '6px' }}><span style={{ opacity: 0.5 }}>👤</span> {s.professor}</div>
+                    <div style={{ display: 'flex', gap: '6px' }}><span style={{ opacity: 0.5 }}>📚</span> {s.units} units</div>
+                    <div style={{ display: 'flex', gap: '6px' }}><span style={{ opacity: 0.5 }}>🕐</span> {s.schedule}</div>
+                    <div style={{ display: 'flex', gap: '6px' }}><span style={{ opacity: 0.5 }}>📍</span> {s.room}</div>
+                  </div>
+
+                  {isRep && (
+                    <div style={{ display: 'flex', gap: '8px', borderTop: '1px solid rgba(0,0,0,0.06)', paddingTop: '12px', marginTop: 'auto' }}>
+                      {deleteConfirm === s.id ? (
+                        <>
+                          <span style={{ fontSize: '0.8rem', color: '#ef4444', alignSelf: 'center', marginRight: 'auto' }}>Delete?</span>
+                          <button className="cb-btn cb-btn--danger cb-btn--sm" onClick={() => void handleDelete(s.id)}>Yes</button>
+                          <button className="cb-btn cb-btn--secondary cb-btn--sm" onClick={() => setDeleteConfirm(null)}>No</button>
+                        </>
+                      ) : (
+                        <>
+                          <button className="cb-btn cb-btn--secondary cb-btn--sm" onClick={() => openEdit(s)}>Edit</button>
+                          <button className="cb-btn cb-btn--ghost cb-btn--sm" style={{ color: '#ef4444' }} onClick={() => setDeleteConfirm(s.id)}>Delete</button>
+                        </>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )
+            })}
           </div>
         )}
       </div>

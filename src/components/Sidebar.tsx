@@ -1,6 +1,8 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { MdDashboard, MdAssignment, MdListAlt, MdAnnouncement, MdSettings, MdGroup, MdMenuBook, MdMap } from 'react-icons/md';
+import { MdDashboard, MdAssignment, MdListAlt, MdAnnouncement, MdSettings, MdGroup, MdMenuBook, MdMap, MdFolder, MdCalendarMonth } from 'react-icons/md';
+
+
 import { useApp } from '../context/useApp';
 
 export function Sidebar({
@@ -19,7 +21,8 @@ export function Sidebar({
     { to: '/announcements', label: 'Announcements', icon: <MdAnnouncement size={22} /> },
     { to: '/members', label: 'Members', icon: <MdGroup size={22} /> },
     { to: '/subjects', label: 'Subjects', icon: <MdMenuBook size={22} /> },
-    { to: '/curriculum', label: 'Curriculum', icon: <MdMap size={22} /> },
+    { to: '/files', label: 'Files', icon: <MdFolder size={22} /> },
+    { to: '/calendar', label: 'Calendar', icon: <MdCalendarMonth size={22} /> },
   ];
 
   const roleLabel =

@@ -76,15 +76,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }),
     )
 
-    unsubs.push(
-      onSnapshot(collection(db, 'users', uid, 'subjects'), (snap) => {
-        const subjects = snap.docs.map((x) => ({
-          id: x.id,
-          name: String(x.data().name ?? ''),
-        }))
-        setApp((s) => ({ ...s, subjects }))
-      }),
-    )
+    // Personal subjects fetching removed — subjects are now block-level
 
     return () => {
       unsubs.forEach((u) => u())
@@ -116,11 +108,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // Subscribe to the block document for display info
   useEffect(() => {
     if (!app.activeBlockId) {
-      setApp((s) => ({ ...s, blockCode: null, memberCount: 0 }))
+      setApp((s) => ({ ...s, blockCode: null, memberCount: 0, subjects: [] }))
       return
     }
     const db = getDb()
-    const unsub = onSnapshot(
+    const unsubBlock = onSnapshot(
       doc(db, 'blocks', app.activeBlockId),
       (snap) => {
         const d = snap.data()
@@ -131,7 +123,27 @@ export function AppProvider({ children }: { children: ReactNode }) {
         }))
       }
     )
-    return () => unsub()
+
+    // Subscribe to the block's subjects so they are available globally
+    const unsubSubjects = onSnapshot(
+      collection(db, 'blocks', app.activeBlockId, 'subjects'),
+      (snap) => {
+        const subjects = snap.docs.map((x) => {
+          const d = x.data()
+          return {
+            id: x.id,
+            code: String(d.code ?? ''),
+            name: String(d.name ?? ''),
+          }
+        })
+        setApp((s) => ({ ...s, subjects }))
+      }
+    )
+
+    return () => {
+      unsubBlock()
+      unsubSubjects()
+    }
   }, [app.activeBlockId])
 
   const setUserName = useCallback(
