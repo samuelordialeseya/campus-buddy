@@ -28,35 +28,33 @@ export function Members() {
   const [editMode, setEditMode] = useState(false)
   const [openDropdownId, setOpenDropdownId] = useState<string | null>(null)
   const [activeTab, setActiveTab] = useState<'All' | 'Officers' | 'Members'>('All')
+  const [search, setSearch] = useState('')
 
   useEffect(() => {
     if (!activeBlockId) { setMembers([]); setLoading(false); return }
 
-    const db = getDb()
-    const q = query(collection(db, 'blocks', activeBlockId, 'members'))
-
-    const unsub = onSnapshot(q, (snap) => {
-      const loaded: Member[] = snap.docs.map((d) => {
-        const data = d.data()
-        return {
-          uid: data.uid,
-          displayName: data.displayName || 'Unknown',
-          email: data.email || '',
-          role: (data.role as Member['role']) || 'member',
-          joinedAt: data.joinedAt || '',
-        }
-      })
-      loaded.sort((a, b) => {
-        if (roleWeights[a.role] !== roleWeights[b.role]) return roleWeights[a.role] - roleWeights[b.role]
-        return a.displayName.localeCompare(b.displayName)
-      })
-      setMembers(loaded)
-      setLoading(false)
-    }, (err) => {
-      console.error('Error fetching members:', err)
-      setLoading(false)
-    })
-
+    const unsub = onSnapshot(
+      query(collection(getDb(), 'blocks', activeBlockId, 'members')),
+      (snap) => {
+        const loaded: Member[] = snap.docs.map((d) => {
+          const data = d.data()
+          return {
+            uid: data.uid,
+            displayName: data.displayName || 'Unknown',
+            email: data.email || '',
+            role: (data.role as Member['role']) || 'member',
+            joinedAt: data.joinedAt || '',
+          }
+        })
+        loaded.sort((a, b) => {
+          if (roleWeights[a.role] !== roleWeights[b.role]) return roleWeights[a.role] - roleWeights[b.role]
+          return a.displayName.localeCompare(b.displayName)
+        })
+        setMembers(loaded)
+        setLoading(false)
+      },
+      (err) => { console.error('Error fetching members:', err); setLoading(false) }
+    )
     return () => unsub()
   }, [activeBlockId])
 
@@ -78,11 +76,21 @@ export function Members() {
     regular: members.filter(m => m.role === 'member').length,
   }), [members])
 
+  // Tab filter + search
   const filtered = useMemo(() => {
-    if (activeTab === 'Officers') return members.filter(m => m.role === 'rep' || m.role === 'officer')
-    if (activeTab === 'Members') return members.filter(m => m.role === 'member')
-    return members
-  }, [members, activeTab])
+    let list = members
+    if (activeTab === 'Officers') list = list.filter(m => m.role === 'rep' || m.role === 'officer')
+    if (activeTab === 'Members') list = list.filter(m => m.role === 'member')
+    if (search.trim()) {
+      const q = search.toLowerCase()
+      list = list.filter(m =>
+        m.displayName.toLowerCase().includes(q) ||
+        m.email.toLowerCase().includes(q) ||
+        m.role.toLowerCase().includes(q)
+      )
+    }
+    return list
+  }, [members, activeTab, search])
 
   return (
     <div className="cb-page">
@@ -103,7 +111,7 @@ export function Members() {
         <div className="cb-hw-header__right">
           {isRep && (
             <button
-              className={`cb-btn ${editMode ? 'cb-btn--charcoal' : 'cb-btn--charcoal'}`}
+              className="cb-btn cb-btn--charcoal"
               onClick={() => { setEditMode(!editMode); setOpenDropdownId(null) }}
             >
               {editMode ? '✓ Done Editing' : 'Manage Roles'}
@@ -131,14 +139,30 @@ export function Members() {
         ))}
       </div>
 
+      {/* Search bar */}
+      <div style={{ padding: '12px 36px 0' }}>
+        <input
+          className="cb-input"
+          type="search"
+          placeholder="Search by name, email, or role…"
+          value={search}
+          onChange={e => setSearch(e.target.value)}
+          style={{ maxWidth: 360, fontSize: '0.85rem' }}
+        />
+      </div>
+
       <div className="cb-page-content">
         {loading ? (
           <div className="cb-loading-state">Loading members…</div>
         ) : filtered.length === 0 ? (
           <div className="cb-empty-state--content">
             <div className="cb-empty-state__icon-badge">👥</div>
-            <div style={{ fontWeight: 600, color: 'var(--cb-heading)', fontSize: '1rem' }}>No members yet</div>
-            <div style={{ fontSize: '0.82rem', color: 'var(--cb-text-soft)' }}>Share the join code to invite your block.</div>
+            <div style={{ fontWeight: 600, color: 'var(--cb-heading)', fontSize: '1rem' }}>
+              {search ? 'No results found' : 'No members yet'}
+            </div>
+            <div style={{ fontSize: '0.82rem', color: 'var(--cb-text-soft)' }}>
+              {search ? 'Try a different search term.' : 'Share the join code to invite your block.'}
+            </div>
           </div>
         ) : (
           <div className="cb-cards-grid">
@@ -149,8 +173,8 @@ export function Members() {
               return (
                 <div
                   key={m.uid}
-                  className={`cb-hw-card ${canEditThisUser ? 'cb-member-card--editable' : ''}`}
-                  style={{ display: 'flex', alignItems: 'center', gap: '16px' }}
+                  className={`cb-glass-card ${canEditThisUser ? 'cb-member-card--editable' : ''}`}
+                  style={{ display: 'flex', alignItems: 'center', gap: '16px', padding: '16px' }}
                 >
                   {/* Avatar */}
                   <div style={{
@@ -165,19 +189,25 @@ export function Members() {
                     />
                   </div>
 
-                  {/* Info */}
+                  {/* Name + email */}
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--cb-heading)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginBottom: 2 }}>
+                    <div style={{
+                      fontSize: '0.95rem', fontWeight: 600, color: 'var(--cb-heading)',
+                      whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginBottom: 2
+                    }}>
                       {m.displayName}
                     </div>
                     {m.email && (
-                      <div style={{ fontSize: '0.75rem', color: 'var(--cb-text-soft)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div style={{
+                        fontSize: '0.75rem', color: 'var(--cb-text-soft)',
+                        whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis'
+                      }}>
                         {m.email}
                       </div>
                     )}
                   </div>
 
-                  {/* Role badge / dropdown */}
+                  {/* Role badge / editable dropdown */}
                   <div className="cb-member-card__role">
                     {canEditThisUser ? (
                       <div className="cb-role-dropdown-container">
@@ -188,14 +218,19 @@ export function Members() {
                           {m.role} ▾
                         </button>
                         {isDropdownOpen && (
-                          <div className="cb-role-dropdown-menu" style={{ background: 'rgba(255,255,255,0.95)', border: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 8px 24px rgba(0,0,0,0.1)' }}>
+                          <div
+                            className="cb-role-dropdown-menu"
+                            style={{ background: 'rgba(255,255,255,0.95)', border: '1px solid rgba(0,0,0,0.08)', boxShadow: '0 8px 24px rgba(0,0,0,0.1)' }}
+                          >
                             <button style={{ color: 'var(--cb-text)' }} onClick={() => void handleRoleChange(m.uid, 'officer')}>Make Officer</button>
                             <button style={{ color: 'var(--cb-text)' }} onClick={() => void handleRoleChange(m.uid, 'member')}>Make Member</button>
                           </div>
                         )}
                       </div>
                     ) : (
-                      <span className={`cb-role-badge cb-role-badge--${m.role}`}>{m.role}</span>
+                      <span className={`cb-role-badge cb-role-badge--${m.role}`}>
+                        {m.role}
+                      </span>
                     )}
                   </div>
                 </div>
